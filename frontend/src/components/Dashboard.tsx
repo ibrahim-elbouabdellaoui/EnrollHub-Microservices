@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api";
-
+import Swal from "sweetalert2";
 
 interface EnrollmentResponseDTO {
   enrollmentId: number;
@@ -36,11 +36,23 @@ const Dashboard: React.FC<{ cnie: string }> = ({ cnie }) => {
   const handleCancelEnrollment = async (enrollmentId: number) => {
     try {
       await api.delete(`/enrollments/${enrollmentId}`);
-      alert("Inscription annulée.");
+      // alert("Inscription annulée.");
+      Swal.fire({
+        icon: "success",
+        title: "Succès",
+        text: "Inscription annulée.",
+        confirmButtonColor: "#2563eb",
+      });
       fetchEnrollments();
     } catch (error) {
       console.error("Error cancelling enrollment:", error);
-      alert("Erreur lors de l'annulation.");
+      // alert("Erreur lors de l'annulation.");
+      Swal.fire({
+        icon: "error",
+        title: "Erreur",
+        text: "Erreur lors de l'annulation.",
+        confirmButtonColor: "#dc2626",
+      });
     }
   };
 

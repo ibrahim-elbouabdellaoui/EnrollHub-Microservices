@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
+import Swal from "sweetalert2";
 
 interface Course {
   id: number;
@@ -13,6 +14,7 @@ interface Course {
 const EnrollmentForm: React.FC<{ cnie: string }> = ({ cnie }) => {
   const [courses, setCourses] = useState<Course[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  // const [debouncedQuery] = useDebounce(searchQuery, 300);
   const [enrollingId, setEnrollingId] = useState<number | null>(null);
   const navigate = useNavigate();
 
@@ -43,11 +45,43 @@ const EnrollmentForm: React.FC<{ cnie: string }> = ({ cnie }) => {
         cnie: cnie,
         courseId: courseId
       });
-      alert(`Inscription réussie !`);
+      // alert(`Inscription réussie !`);
+      // await Swal.fire({
+      //   icon: "success",
+      //   title: "Inscription réussie",
+      //   text: "Vous êtes maintenant inscrit à ce cours.",
+      //   confirmButtonText: "OK",
+      //   confirmButtonColor: "#2563eb",
+      // });
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Inscription réussie",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
       navigate('/');
     } catch (error) {
       console.error("Error enrolling:", error);
-      alert("Erreur lors de l'inscription. (Le cours est plein ou vous y étes déjé inscrit).");
+      // alert("Erreur lors de l'inscription. (Le cours est plein ou vous y étes déjé inscrit).");
+      // await Swal.fire({
+      //   icon: "error",
+      //   title: "Échec de l'inscription",
+      //   text: "Le cours est complet ou vous y êtes déjà inscrit.",
+      //   confirmButtonText: "Fermer",
+      //   confirmButtonColor: "#dc2626",
+      // });
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "error",
+        title: "Le cours est complet ou déjà inscrit",
+        showConfirmButton: false,
+        timer: 4000,
+        timerProgressBar: true,
+      });
     } finally {
       setEnrollingId(null);
     }
@@ -57,6 +91,63 @@ const EnrollmentForm: React.FC<{ cnie: string }> = ({ cnie }) => {
     course.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
     course.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  // useEffect(() => {
+
+  //   const searchCourses = async () => {
+  //     try {
+
+  //       if (searchQuery.trim() === "") {
+  //         const response = await api.get("/courses");
+  //         setCourses(response.data);
+  //         return;
+  //       }
+
+  //       const response = await api.get(
+  //         `/courses/search?q=${searchQuery}`
+  //       );
+
+  //       setCourses(response.data);
+
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+
+  //   const timeout = setTimeout(searchCourses, 300);
+
+  //   return () => clearTimeout(timeout);
+
+  // }, [searchQuery]);
+
+  // useEffect(() => {
+
+  //   const searchCourses = async () => {
+
+  //     try {
+
+  //       if (debouncedQuery.trim() === "") {
+
+  //         const response = await api.get("/courses");
+  //         setCourses(response.data);
+  //         return;
+  //       }
+
+  //       const response = await api.get(
+  //         `/courses/search?q=${debouncedQuery}`
+  //       );
+
+  //       setCourses(response.data);
+
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+
+  //   searchCourses();
+
+  // }, [debouncedQuery]);
+
+
 
   return (
     <div className="max-w-6xl mx-auto py-10 px-4">

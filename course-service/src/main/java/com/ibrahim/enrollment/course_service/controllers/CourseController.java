@@ -11,10 +11,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ibrahim.enrollment.course_service.dtos.CourseRequestDto;
 import com.ibrahim.enrollment.course_service.dtos.CourseResponseDto;
+import com.ibrahim.enrollment.course_service.entities.CourseDocument;
 import com.ibrahim.enrollment.course_service.services.CourseService;
 
 import jakarta.validation.Valid;
@@ -73,6 +75,14 @@ public class CourseController {
         courseService.deleteCourse(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/search")
+    public List<CourseResponseDto> search(
+            @RequestParam String q) {
+
+        return courseService.search(q);
     }
 
     
